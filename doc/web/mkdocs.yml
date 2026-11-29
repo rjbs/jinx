@@ -19,6 +19,11 @@ site_url: https://semiotic.systems/jinx/
 # The primary color is what tells this site apart from its siblings.
 theme:
   palette:
+    - media: "(prefers-color-scheme)"
+      primary: deep orange
+      toggle:
+        icon: material/brightness-auto
+        name: Switch to light mode
     - media: "(prefers-color-scheme: light)"
       scheme: default
       primary: deep orange
@@ -30,7 +35,7 @@ theme:
       primary: deep orange
       toggle:
         icon: material/brightness-4
-        name: Switch to light mode
+        name: Switch to system preference
 
 # A new unit must be added here, or it is built but appears in no menu.  So
 # must a new top-level declaration in one of the library modules, and
