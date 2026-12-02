@@ -10,7 +10,7 @@ on:
       - 'Sources/**'
       - 'Package.swift'
       - 'Package.resolved'
-      - 'bin/docc-manual'
+      - 'bin/docc-reference'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
 
@@ -27,6 +27,6 @@ jobs:
   site:
     uses: rjbs/semiotic-imprint/.github/workflows/site.yml@main
     with:
-      # The reference is made by building Jinx, which builds only on macOS,
-      # and with an SDK new enough for its platform requirement.
+      # The API reference is made by building Jinx, which builds only on
+      # macOS, and with an SDK new enough for its platform requirement.
       runs-on: xcode-27

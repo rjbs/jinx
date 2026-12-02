@@ -6,11 +6,11 @@ no warnings 'experimental::signatures';
 
 =head1 NAME
 
-docc-manual - turn DocC's Markdown output into a manual for a Zensical site
+docc-reference - turn DocC's Markdown output into an API reference for Zensical
 
 =head1 SYNOPSIS
 
-  docc-manual --docc DIR [--docc DIR ...] --out DIR [--title TEXT] [--intro TEXT]
+  docc-reference --docc DIR [--docc DIR ...] --out DIR [--title TEXT] [--intro TEXT]
 
 =head1 DESCRIPTION
 
@@ -26,7 +26,7 @@ page, each under a heading with its own anchor.  A nested type and its
 members go on the page of the type it is nested in.  It also writes
 F<index.md>, which has the module's own documentation and lists the pages
 under the module's topic headings.  Links between symbols become relative
-links between pages and anchors, and a link to anything not in the manual
+links between pages and anchors, and a link to anything not in the reference
 becomes plain code.
 
 C<--docc> is the C<--output-path> given to C<docc convert>.  If it was given
@@ -58,7 +58,7 @@ my $usage = "usage: $0 --docc DIR [--docc DIR ...] --out DIR [--title TEXT] [--i
 GetOptions(
   'docc=s@' => \(my $docc = []),
   'out=s'   => \(my $out),
-  'title=s' => \(my $title = 'Reference'),
+  'title=s' => \(my $title = 'API reference'),
   'intro=s' => \(my $intro),
 ) or die $usage;
 @$docc && $out && !@ARGV or die $usage;
@@ -92,9 +92,9 @@ for my $dir (@$docc) {
 
 my $several = @modules > 1;
 
-# Every symbol's place in the manual, as [ page, anchor ], where a page's own
-# anchor is undef and a page is its path below --out without ".md".  Links
-# are resolved by looking things up here.
+# Every symbol's place in the reference, as [ page, anchor ], where a
+# page's own anchor is undef and a page is its path below --out without
+# ".md".  Links are resolved by looking things up here.
 my %place;
 my @pages;
 for my $module (@modules) {
@@ -386,7 +386,7 @@ sub render_index () {
 sub index_table ($from, @rows) {
   # The class lets the site keep the names in the first column from
   # wrapping, which they otherwise do mid-word, squeezed by the summaries.
-  my $text = qq{<div class="manual-index" markdown>\n\n};
+  my $text = qq{<div class="reference-index" markdown>\n\n};
   $text .= "| Name | |\n|---|---|\n";
   for my $row (@rows) {
     my ($label, $where, $summary) = @$row;

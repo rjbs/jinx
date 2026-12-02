@@ -8,7 +8,8 @@ site_name: Jinx
 site_description: >-
   Jinx, a Swift library that keeps a local copy of JMAP data in sync with a
   server: a manual that walks through it, for people who know the protocol
-  but have not built a client, and a reference to its public interface.
+  but have not built a client, and an API reference to its public
+  interface.
 
 # The 404 page can be served at any depth, so it alone needs the site's path
 # to find its style sheets, and it takes that from here.  Every other page
@@ -60,7 +61,7 @@ nav:
     - 14. Capstone: manual/14-capstone.md
     - Glossary: manual/glossary.md
     - File map: manual/file-map.md
-  - Reference:
+  - API reference:
     - reference/index.md
     - JinxJSON:
       - reference/JinxJSON/index.md

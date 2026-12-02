@@ -6,7 +6,7 @@ DerivedData/
 doc/web/site/
 doc/web/.cache/
 
-# The reference, written by doc/web/prepare at each build
+# The API reference, written by doc/web/prepare at each build
 doc/web/docs/reference/
 
 # Copied in from imprint by its build-site

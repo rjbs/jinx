@@ -5,5 +5,5 @@
 #   doc/web/build.sh          # builds into doc/web/site/
 #   doc/web/build.sh serve    # serves at http://localhost:8000 with reload
 #
-# The reference is written by prepare, which needs Xcode.
+# The API reference is written by prepare, which needs Xcode.
 exec "$(dirname "$0")/../../../semiotic-imprint/bin/build-site" "$(dirname "$0")" "$@"
